@@ -1,0 +1,3 @@
+/* Scan settings: additions to app.css (tokens only). */
+.sf input[type=text],.sf textarea{margin-top:var(--sp-2)}
+.sfoot .btn.optlink{padding:0 var(--sp-2)}

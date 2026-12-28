@@ -1,0 +1,10 @@
+/* Options page (options.html): tokens.css + app.css shell, plus these few rules (tokens only). */
+.opt-s{margin-top:var(--sp-8);border-top:1px solid var(--border);padding-top:var(--sp-4)}
+.opt-s h2{font-size:var(--fs-body);line-height:20px;font-weight:600}
+.opt-s .sf .flabel{color:var(--text);font-weight:600}
+.opt-s .sline input[type=number]{width:120px}
+.opt-s .sf input[type=text]{height:40px}
+.opt-s .sline+.help,.opt-s .sline+.fmsg{margin-top:var(--sp-1)}
+.opt-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-6)}
+.opt-saved{display:inline-flex;align-items:center;gap:var(--sp-1);color:var(--text-2)}
+@media (max-width:479px){.opt-act .btn{flex:1 1 100%}}

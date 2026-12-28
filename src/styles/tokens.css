@@ -1,0 +1,153 @@
+/* src/styles/tokens.css
+   Design tokens and base element styles.
+   Theme: no data-theme on <html> = follow the OS (System); data-theme="dark" | "light" forces one.
+   Only these values are used: no hex colors, font sizes or paddings in JSX. */
+
+:root {
+  /* color: dark (default) */
+  --bg: #0b0d12;
+  --surface: #12151c;
+  --raised: #191d26;
+  --border: #262b36;
+  --border-control: #5f6879;
+  --text: #e9ecf2;
+  --text-2: #aab3c2;
+  --text-3: #8a94a6;
+  --accent: #8c9bff;
+  --accent-bg: #4f5fe8;
+  --on-accent: #fff;
+  --focus: #8c9bff;
+  --success: #4ade80;
+  --sev-critical: #ff7b7b;
+  --sev-high: #ff9d5c;
+  --sev-medium: #f5c04a;
+  --sev-low: #9fb3d1;
+  --tint-critical: #332329;
+  --tint-high: #332825;
+  --tint-medium: #322d22;
+  --tint-low: #262b35;
+  --grade-a: var(--success);
+  --grade-b: #2dd4bf;
+  --grade-c: #9aa3b2;
+  --grade-d: var(--sev-high);
+  --grade-f: var(--sev-critical);
+  --shadow: 0 8px 24px rgba(0, 0, 0, .5);
+
+  /* spacing (4px grid), radius, motion */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --r-control: 6px;
+  --r-surface: 10px;
+  --dur: 120ms;
+
+  /* type */
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-caption: 12px;   /* line 16px: meta, secondary text, table heads */
+  --fs-body: 13px;      /* line 20px: default text, controls */
+  --fs-row: 14px;       /* line 20px, 600: finding and link row titles */
+  --fs-title: 16px;     /* line 24px, 600: section and detail titles */
+  --fs-heading: 20px;   /* line 28px, 600: report host, empty-state title */
+  --fs-display: 32px;   /* line 36px, 600: the letter grade only */
+
+  /* side gutter: 12px compact, 16px regular, 24px from 1100px */
+  --gut: 12px;
+  color-scheme: dark;
+}
+
+:root[data-theme=light] {
+  --bg: #f5f6f8;
+  --surface: #fff;
+  --raised: #f0f2f5;
+  --border: #e0e3e9;
+  --border-control: #8a93a3;
+  --text: #11151c;
+  --text-2: #3b4453;
+  --text-3: #596374;
+  --accent: #3e4fd6;
+  --accent-bg: #3e4fd6;
+  --focus: #3e4fd6;
+  --success: #11713a;
+  --sev-critical: #c02626;
+  --sev-high: #b33c0b;
+  --sev-medium: #a15c07;
+  --sev-low: #4a5f80;
+  --tint-critical: #f9e9e9;
+  --tint-high: #f7ece7;
+  --tint-medium: #f6efe6;
+  --tint-low: #edeff2;
+  --grade-b: #0f766e;
+  --grade-c: #5b6270;
+  --shadow: 0 8px 24px rgba(17, 21, 28, .12);
+  color-scheme: light;
+}
+
+/* System theme (default): follow the OS */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f5f6f8;
+    --surface: #fff;
+    --raised: #f0f2f5;
+    --border: #e0e3e9;
+    --border-control: #8a93a3;
+    --text: #11151c;
+    --text-2: #3b4453;
+    --text-3: #596374;
+    --accent: #3e4fd6;
+    --accent-bg: #3e4fd6;
+    --focus: #3e4fd6;
+    --success: #11713a;
+    --sev-critical: #c02626;
+    --sev-high: #b33c0b;
+    --sev-medium: #a15c07;
+    --sev-low: #4a5f80;
+    --tint-critical: #f9e9e9;
+    --tint-high: #f7ece7;
+    --tint-medium: #f6efe6;
+    --tint-low: #edeff2;
+    --grade-b: #0f766e;
+    --grade-c: #5b6270;
+    --shadow: 0 8px 24px rgba(17, 21, 28, .12);
+    color-scheme: light;
+  }
+}
+
+@media (min-width: 480px) { :root { --gut: 16px; } }
+@media (min-width: 1100px) { :root { --gut: 24px; } }
+
+/* base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--surface);
+  color: var(--text);
+  font: 400 var(--fs-body)/20px var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; text-align: left; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+svg { flex: none; }
+[hidden] { display: none !important; }
+
+/* surfaces: popup is a fixed 800x600 window; side panel (?view=panel) and tab (?view=tab) fill the viewport */
+html[data-surface=popup] body { width: 800px; height: 600px; overflow-x: hidden; }
+html:not([data-surface=popup]) body { min-height: 100vh; }
+#root { display: flex; flex-direction: column; min-height: 100vh; min-width: 0; }
+html[data-surface=popup] #root { min-height: 600px; }
+
+/* text helpers */
+.mono { font-family: var(--mono); }
+.num { font-variant-numeric: tabular-nums; }
+.t3 { color: var(--text-3); }
+.t2 { color: var(--text-2); }
+.ok { color: var(--success); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

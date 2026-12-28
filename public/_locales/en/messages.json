@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Web Scanner"
+  },
+  "extDescription": {
+    "message": "Find broken links and run passive security checks on sites you choose: headers, cookies, forms, scripts. Results stay local."
+  }
+}

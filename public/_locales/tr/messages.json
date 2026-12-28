@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Web Scanner"
+  },
+  "extDescription": {
+    "message": "Seçtiğiniz sitede kırık linkleri bulur, pasif güvenlik kontrolü yapar: başlıklar, çerezler, formlar, betikler. Sonuçlar yerelde."
+  }
+}

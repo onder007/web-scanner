@@ -1,0 +1,5 @@
+/* Security + Whole site screens: the few additions to app.css. Tokens only. */
+.pg-copy{margin-top:var(--sp-2)}
+/* site scan in progress: the page count is not a problem count */
+.site-scan .grade.count b{color:var(--text)}
+.site-note{padding:var(--sp-4) 0;max-width:72ch}

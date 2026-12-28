@@ -1,0 +1,10 @@
+/* Links and Network Inspector screens: only what app.css has no rule for. */
+
+/* empty state: the gear keeps its square next to the full-width button on narrow screens */
+.lnk-empty .frow .btn.sq{flex:none;width:40px}
+/* live line: the URL being checked stays on one line */
+.lnk-now{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk-none{padding:var(--sp-4) 0;font-size:var(--fs-caption);line-height:16px}
+/* network: empty list message sits where the rows would be */
+.net .notice{margin-top:var(--sp-4)}
+.net-copy{margin-top:var(--sp-3)}

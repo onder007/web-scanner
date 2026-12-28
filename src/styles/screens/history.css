@@ -1,0 +1,39 @@
+/* History, Diff, Client report, Send to developer, Export menu, report.html. Additions to app.css. */
+
+/* history */
+.hcell{min-width:0}
+
+/* diff */
+.dsumbox{flex:1 1 240px;min-width:0}
+.dact{margin-top:var(--sp-4)}
+
+/* export menu */
+.mi:disabled{opacity:.45;cursor:default;background:none}
+
+/* send */
+.sb-top{margin-top:var(--sp-4)}
+.sb-note{margin:0 0 var(--sp-3)}
+
+/* report form */
+.rp-help{margin-top:calc(var(--sp-2) * -1)}
+
+/* paper: logo image and the grade bands the light paper palette lacks */
+.paper{--grade-a:var(--success);--grade-b:#0f766e;--grade-d:var(--sev-high);--grade-f:var(--sev-critical)}
+.p-date{font-size:var(--fs-caption)}
+.p-list .p-url{font-weight:400}
+.p-list .p-st{color:var(--sev-critical)}
+.p-more,.p-clean{margin-top:var(--sp-2)}
+.p-logo.img{width:auto;max-width:160px;background:none;overflow:hidden}
+.p-logo img{display:block;height:40px;width:auto;max-width:160px;object-fit:contain}
+
+/* report.html: the paper on the page background, print button above it */
+.rpage{background:var(--bg)}
+.rp-bar{width:100%;display:flex;justify-content:flex-end;max-width:calc(720px + 2 * var(--gut));margin:0 auto;padding:var(--sp-4) var(--gut) 0}
+.rp-main{width:100%;padding:var(--sp-4) var(--gut) var(--sp-8)}
+@media print{
+  @page{margin:16mm}
+  .rpage{background:#fff}
+  .rp-main{padding:0}
+  .paper h2{break-after:avoid}
+  .p-list li{break-inside:avoid}
+}
